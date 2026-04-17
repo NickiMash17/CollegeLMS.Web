@@ -1,0 +1,106 @@
+@model CollegeLMS.Web.Models.Lecturer
+
+@{
+    ViewData["Title"] = "Lecturer Details";
+    var modules = ViewBag.Modules as IEnumerable<CollegeLMS.Web.Models.Module> ?? Enumerable.Empty<CollegeLMS.Web.Models.Module>();
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="mb-0 text-primary fw-bold"><i class="bi bi-person-badge me-2"></i>@Model.FirstName @Model.LastName</h5>
+                    <small class="text-muted">Lecturer profile</small>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-pencil me-1"></i> Edit
+                    </a>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i> Back
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light">
+                            <div class="text-muted small mb-1"><i class="bi bi-envelope me-1"></i>Email</div>
+                            <div class="fw-semibold">@Model.Email</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 bg-light">
+                            <div class="text-muted small mb-1"><i class="bi bi-building me-1"></i>Department</div>
+                            <div class="fw-semibold">@Model.Department?.Name</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold text-secondary mb-3"><i class="bi bi-journal-text me-2"></i>Modules Taught</h6>
+                @if (modules.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr class="table-light">
+                                    <th>Module</th>
+                                    <th>Course</th>
+                                    <th>Student</th>
+                                    <th class="text-end">Credits</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var module in modules)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="fw-bold">@module.ModuleName</div>
+                                            <small class="text-muted">@module.ModuleID</small>
+                                        </td>
+                                        <td>@module.Course?.CourseName</td>
+                                        <td>@((module.Student != null) ? $"{module.Student.FirstName} {module.Student.LastName}" : "None")</td>
+                                        <td class="text-end fw-semibold">@module.Credits</td>
+                                        <td class="text-end">
+                                            <a asp-controller="Module" asp-action="Details" asp-route-id="@module.Id" class="btn btn-light btn-sm text-primary">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-info mb-0">
+                        <i class="bi bi-info-circle me-2"></i>No modules assigned to this lecturer yet.
+                        <span class="text-muted">Assign one by editing a module.</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h6 class="mb-0 fw-bold text-secondary"><i class="bi bi-lightning-charge me-2"></i>Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-controller="Module" asp-action="Create" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i> Create Module
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                        <i class="bi bi-trash me-2"></i> Delete Lecturer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

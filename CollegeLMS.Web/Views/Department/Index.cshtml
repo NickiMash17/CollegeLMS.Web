@@ -1,0 +1,92 @@
+@model IEnumerable<CollegeLMS.Web.Models.Department>
+
+@{
+    ViewData["Title"] = "Departments";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0"><i class="bi bi-building me-2"></i>Department Management</h2>
+        <a asp-action="Create" class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-circle me-2"></i> Add New Department
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm department-card">
+                        <div class="card-header bg-info bg-opacity-10 border-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 text-info fw-bold">@item.Name</h5>
+                                <div class="department-icon">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <p class="text-muted mb-2">@item.Description</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <i class="bi bi-book text-muted me-2"></i>
+                                <small class="text-muted">Courses:</small>
+                                <span class="badge bg-primary ms-1">@(item.Courses?.Count ?? 0)</span>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-3">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary flex-fill">
+                                    <i class="bi bi-eye me-1"></i> Details
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning flex-fill">
+                                    <i class="bi bi-pencil me-1"></i> Edit
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger flex-fill">
+                                    <i class="bi bi-trash me-1"></i> Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center p-5 shadow-sm rounded">
+            <div class="mb-3">
+                <i class="bi bi-building display-1 text-muted"></i>
+            </div>
+            <h4 class="text-secondary mb-3">No departments found!</h4>
+            <p class="mb-0 text-muted">Click the <strong><i class="bi bi-plus-circle"></i> Add New Department</strong> button above to get started.</p>
+        </div>
+    }
+</div>
+
+<style>
+    .department-card {
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color);
+    }
+    
+    .department-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    
+    .department-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--secondary-color), #0891b2);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+</style>

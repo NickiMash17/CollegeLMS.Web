@@ -1,0 +1,46 @@
+@model CollegeLMS.Web.Models.Module
+
+@{
+    ViewData["Title"] = "Delete Module";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 text-danger fw-bold"><i class="bi bi-exclamation-triangle me-2"></i>Delete Module</h5>
+                <small class="text-muted">This action cannot be undone</small>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-warning">
+                    You are about to delete <strong>@Model.ModuleName</strong> (<span class="text-muted">@Model.ModuleID</span>).
+                </div>
+
+                <dl class="row">
+                    <dt class="col-sm-4 text-muted">Course</dt>
+                    <dd class="col-sm-8">@Model.Course?.CourseName</dd>
+
+                    <dt class="col-sm-4 text-muted">Lecturer</dt>
+                    <dd class="col-sm-8">@((Model.Lecturer != null) ? $"{Model.Lecturer.FirstName} {Model.Lecturer.LastName}" : "Unassigned")</dd>
+
+                    <dt class="col-sm-4 text-muted">Student</dt>
+                    <dd class="col-sm-8">@((Model.Student != null) ? $"{Model.Student.FirstName} {Model.Student.LastName}" : "None")</dd>
+
+                    <dt class="col-sm-4 text-muted">Credits</dt>
+                    <dd class="col-sm-8">@Model.Credits</dd>
+                </dl>
+
+                <form asp-action="Delete" method="post" class="d-flex justify-content-between align-items-center mt-4">
+                    <input type="hidden" asp-for="Id" />
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="text-muted text-decoration-none">
+                        <i class="bi bi-arrow-left me-1"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-danger px-5 py-2">
+                        Delete <i class="bi bi-trash ms-1"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+

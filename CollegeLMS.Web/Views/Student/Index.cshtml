@@ -1,0 +1,81 @@
+@model IEnumerable<CollegeLMS.Web.Models.Student>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <div>
+            <h5 class="mb-0 text-primary fw-bold"><i class="bi bi-people me-2"></i>Student Directory</h5>
+            <small class="text-muted">Manage student records and profiles</small>
+        </div>
+        <a asp-action="Create" class="btn btn-primary btn-sm shadow-sm">
+            <i class="bi bi-plus-lg me-1"></i> New Student
+        </a>
+    </div>
+    <div class="card-body">
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table id="studentsTable" class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr class="table-light">
+                            <th>Student</th>
+                            <th>Contact</th>
+                            <th>Enrollment</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="fw-bold">@item.FirstName @item.LastName</div>
+                                    <small class="text-muted">ID: #@item.Id.ToString("D5")</small>
+                                </td>
+                                <td>
+                                    <div><i class="bi bi-envelope small me-1"></i> @item.Email</div>
+                                    <small class="text-muted"><i class="bi bi-telephone small me-1"></i> @item.PhoneNumber</small>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="status-pill active">Active</span>
+                                        <span class="text-muted small">@item.EnrollmentDate.ToString("MMM dd, yyyy")</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-light btn-sm text-primary" title="View Profile"><i class="bi bi-eye"></i></a>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-light btn-sm text-info" title="Edit"><i class="bi bi-pencil"></i></a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-light btn-sm text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center p-5 shadow-sm rounded">
+                <div class="mb-3">
+                    <i class="bi bi-people display-1 text-muted"></i>
+                </div>
+                <h4 class="text-secondary">No students found!</h4>
+                <p class="mb-0 text-muted">Click <strong>New Student</strong> to register the first student.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#studentsTable').DataTable({ responsive: true });
+        });
+    </script>
+}
+

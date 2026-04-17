@@ -1,0 +1,79 @@
+@model CollegeLMS.Web.Models.Course
+
+@{
+    ViewData["Title"] = "Add Course";
+}
+
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-primary mb-0"><i class="bi bi-plus-circle me-2"></i> Add New Course</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Back to Courses
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary bg-opacity-10">
+            <h5 class="mb-0 text-primary"><i class="bi bi-book me-2"></i>Course Information</h5>
+        </div>
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 mb-3 small"></div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label asp-for="CourseName" class="form-label fw-semibold"></label>
+                            <input asp-for="CourseName" class="form-control" placeholder="e.g., Bachelor of Science in Computer Science" />
+                            <span asp-validation-for="CourseName" class="text-danger small"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mb-3">
+                            <label asp-for="DurationYears" class="form-label fw-semibold"></label>
+                            <input asp-for="DurationYears" class="form-control" type="number" min="1" max="7" placeholder="e.g., 4" />
+                            <span asp-validation-for="DurationYears" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Department</label>
+                    <select name="DepartmentId" class="form-select" required>
+                        <option value="">Select a department...</option>
+                        @if (ViewBag.Departments != null)
+                        {
+                            @foreach (var department in ViewBag.Departments)
+                            {
+                                <option value="@department.Id">@department.Name</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                        <i class="bi bi-check-circle me-2"></i> Save Course
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary shadow-sm">
+                        <i class="bi bi-x-circle me-2"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Note:</strong> Courses can be assigned to departments and will include modules that can be taught by lecturers.
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
